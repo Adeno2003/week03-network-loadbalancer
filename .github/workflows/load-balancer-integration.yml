@@ -1,0 +1,74 @@
+name: Load balancer integration tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: week03-network-loadbalancer
+    env:
+      HEALTH_URL: http://127.0.0.1:8080/healthz
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start the load balancer and both backends
+        run: docker compose up --build --wait --wait-timeout 90
+
+      - name: Check the health endpoint and load distribution
+        run: |
+          for request in {1..10}; do
+            curl --fail --silent --show-error --max-time 10 "$HEALTH_URL" |
+              jq -er 'select(.status == "ok") | .server'
+          done | tee "$RUNNER_TEMP/backend-responses"
+          grep -Fxq backend1 "$RUNNER_TEMP/backend-responses"
+          grep -Fxq backend2 "$RUNNER_TEMP/backend-responses"
+
+      - name: Check that neither backend publishes a host port
+        run: |
+          for backend in backend1 backend2; do
+            container_id="$(docker compose ps -q "$backend")"
+            test -n "$container_id"
+            docker inspect "$container_id" |
+              jq -e '.[0].NetworkSettings.Ports // {} | all(.[]; . == null or . == [])'
+          done
+
+      - name: Verify failover when backend1 stops
+        run: |
+          docker compose stop backend1
+          for request in {1..5}; do
+            curl --fail --silent --show-error --max-time 10 "$HEALTH_URL" |
+              jq -e '.status == "ok" and .server == "backend2"'
+          done
+
+      - name: Verify backend1 returns to rotation
+        run: |
+          docker compose up -d --no-deps --wait --wait-timeout 90 backend1
+          for attempt in {1..20}; do
+            response="$(curl --fail --silent --show-error --max-time 5 "$HEALTH_URL")"
+            if jq -e '.status == "ok" and .server == "backend1"' <<< "$response"; then
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "backend1 did not return to the load balancer rotation"
+          exit 1
+
+      - name: Show container status and logs
+        if: always()
+        run: |
+          docker compose ps --all
+          docker compose logs --no-color --tail=50
+
+      - name: Stop and remove test containers
+        if: always()
+        run: docker compose down --volumes

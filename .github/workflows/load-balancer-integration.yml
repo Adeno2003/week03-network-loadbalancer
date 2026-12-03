@@ -15,6 +15,7 @@ jobs:
     timeout-minutes: 10
     defaults:
       run:
+        shell: bash
         working-directory: week03-network-loadbalancer
     env:
       HEALTH_URL: http://127.0.0.1:8080/healthz

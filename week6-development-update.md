@@ -1,8 +1,22 @@
-# Week 6 Development Update
+# Week 6 – Health endpoint troubleshooting
 
 **Project** — Docker Network Load Balancer  
 **Focus** — Health endpoint and troubleshooting  
 **Total hours** — [Enter actual total. Course target is about 3 hours.]
+
+## Goal
+
+Check what `/healthz` can tell me when a request succeeds or fails.
+
+## Test procedure
+
+Run `curl -i http://localhost:8080/healthz`. Compare its HTTP status, Nginx header, and JSON response. Use `docker compose ps` and `docker compose logs --tail=30 nginx backend1 backend2` to investigate a failure.
+
+**Expected result** — HTTP 200, `X-Load-Balancer: nginx`, `status: ok`, and a backend name.
+
+**Recorded result** — The CI health and distribution check passed. The Week 6 runbook lists the expected Nginx header and manual troubleshooting steps.
+
+**Testing evidence** — [Week 6 runbook](https://github.com/Adeno2003/week03-network-loadbalancer/pull/11/files) · [CI health check](https://github.com/Adeno2003/week03-network-loadbalancer/actions/runs/47058329720/job/144087247484)
 
 ## Task breakdown
 

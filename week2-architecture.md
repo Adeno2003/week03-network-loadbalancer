@@ -1,7 +1,7 @@
 # Week 2 — Architecture Review
 
 **Project:** Docker Network Load Balancer  
-**Existing repository:** https://github.com/Bustervro/week03-network-loadbalancer
+**Existing repository:** https://github.com/Adeno2003/week03-network-loadbalancer
 
 ## Goal
 
@@ -29,7 +29,7 @@ flowchart TD
 
 ## Architecture style and components
 
-This is a **containerized, multi-tier reverse-proxy architecture** with Nginx handling incoming traffic and two backend instances serving responses. It demonstrates distributing requests and isolating backend services. It is not a complete cloud deployment or an independent microservice system.
+This is a **containerized, multi-tier reverse-proxy architecture**. Nginx handles incoming traffic, and two backend instances serve requests on an internal Docker network.
 
 | Component | Job |
 |---|---|
@@ -41,7 +41,7 @@ This is a **containerized, multi-tier reverse-proxy architecture** with Nginx ha
 
 ## Review findings and trade-offs
 
-1. **Strength:** Only Nginx needs a published host port; backend ports stay private to Docker.
+1. **Strength:** Only Nginx publishes a host port. The backend ports stay private to Docker.
 2. **Strength:** Using two backends makes load distribution and basic failover possible.
 3. **Limit:** The local demo does not by itself provide production TLS, cloud VPC security groups, or highly available Nginx.
 4. **Limit:** In-memory work or data would not automatically be shared between the two backends. The current example is intentionally simple.
@@ -59,19 +59,21 @@ curl -i http://localhost:8080/healthz
 
 Verify which services expose host ports using `docker compose ps`. If it matches the intended configuration, only Nginx publishes port 8080.
 
-## AI assistance and verification
+## Source verification
 
-ChatGPT helped organize this architecture review. I based the description on the project's earlier README documentation. I still need to compare each statement with the current `docker-compose.yml`, `nginx.conf`, and Python source before claiming a completed code audit. I have not represented unrun tests as passing.
+| Source | What the code confirms |
+| --- | --- |
+| [Docker Compose](https://github.com/Adeno2003/week03-network-loadbalancer/blob/week-2-architecture/week03-network-loadbalancer/docker-compose.yml) | Nginx maps host port 8080 to container port 80. Both Python services use the internal network without a published host port. |
+| [Nginx configuration](https://github.com/Adeno2003/week03-network-loadbalancer/blob/week-2-architecture/week03-network-loadbalancer/nginx.conf) | Nginx sends requests to both upstreams on port 3000 using round-robin and can retry an eligible failed request. |
+| [Python backend](https://github.com/Adeno2003/week03-network-loadbalancer/blob/week-2-architecture/week03-network-loadbalancer/app.py) | The health endpoint returns HTTP 200 and JSON with the backend identity. |
 
-## Week 2 evidence to add
+ChatGPT helped organize this review. The findings above come from inspecting the Week 2 source. Runtime verification is covered in [Week 3](https://github.com/Adeno2003/week03-network-loadbalancer/blob/week3-testing/week3-testing.md).
 
-- [ ] Screenshot of the GitHub architecture file
-- [ ] Screenshot of current Docker Compose file / service definitions
-- [ ] Link to the Week 2 issue, if required by the course
-- [ ] Link to my Week 2 branch and draft pull request, once created
+## Week 2 development update
 
-Week 2 update: Reviewed the Nginx load balancer architecture and documented its components, strengths, and limitations.
-
-## Week 2 Architecture Improvement
-
-The system uses Nginx to send requests to two Python backend servers. The backends should remain on the private Docker network. My next step is to check the Docker Compose configuration and test how requests are distributed.
+- **Progress summary** — Reviewed the reverse proxy, container network configuration, and backend health endpoint.
+- **Key learning** — Publishing a port exposes it to the host. A backend can listen on a port for other containers without publishing that port.
+- **Branch and pull request** — [Architecture branch](https://github.com/Adeno2003/week03-network-loadbalancer/tree/week-2-architecture) · [Open PR #1](https://github.com/Adeno2003/week03-network-loadbalancer/pull/1)
+- **Total hours and task breakdown** — [Enter actual time for source review, diagram, documentation, and peer review.]
+- **Wiki** — [Project testing index](https://github.com/Adeno2003/week03-network-loadbalancer/wiki)
+- **Evidence to add** — Architecture and Compose screenshots, any Week 2 issue link, and two peer review links with screenshots and recordings.

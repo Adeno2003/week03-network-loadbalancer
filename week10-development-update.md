@@ -1,8 +1,22 @@
-# Week 10 Development Update
+# Week 10 – Integration CI acceptance
 
 **Project** — Docker Network Load Balancer  
 **Focus** — Integration CI acceptance criteria  
 **Total hours** — [Enter actual total. Course target is about 3 hours.]
+
+## Goal
+
+Define what CI needs to verify before accepting a load-balancer change.
+
+## Test procedure
+
+Open the Actions job for the PR and check startup, health and distribution, published port checks, failover, recovery, diagnostics, and cleanup.
+
+**Expected result** — All checks pass. Logs are available to diagnose a failed step.
+
+**Recorded result** — The integration job passed. The follow-up architecture job also passed authenticated record, owner isolation, and persisted state checks through Nginx and Compose.
+
+**Testing evidence** — [Week 10 acceptance criteria](https://github.com/Adeno2003/week03-network-loadbalancer/pull/8/files) · [Baseline CI](https://github.com/Adeno2003/week03-network-loadbalancer/actions/runs/47058329720/job/144087247484) · [Architecture CI](https://github.com/Adeno2003/week03-network-loadbalancer/actions/runs/48452603951/job/148832364254)
 
 ## Task breakdown
 

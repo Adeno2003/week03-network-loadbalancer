@@ -1,5 +1,7 @@
 # Week 3 – Load Balancer Testing
 
+> **Submission scope** — Hands-on assignment evidence. Exclude this work and its reported hours from project totals. The separate project implementation is [PR #12](https://github.com/Adeno2003/week03-network-loadbalancer/pull/12) and its verification is [PR #13](https://github.com/Adeno2003/week03-network-loadbalancer/pull/13).
+
 ## Project
 Docker Network Load Balancer
 

@@ -131,6 +131,20 @@ def verify_compose(url):
                                    "--wait", "--wait-timeout", "30", "backend1"], check=True))
 
 
+    record = "/api/checks/" + secrets.token_hex(8)
+    saved = {"note": "Retained across container replacement"}
+    token = os.environ["CHECKS_TOKEN_ALICE"]
+    assert request(url, record, token, saved)[0] == 200
+    subprocess.run(
+        ["docker", "compose", "up", "-d", "--force-recreate", "--wait",
+         "--wait-timeout", "90"],
+        check=True,
+    )
+    wait_until(lambda: request(url, record, token)[1].get("note") == saved["note"],
+               "Saved record was missing after Compose container replacement")
+    print("PASS named volume retains the record after all containers are replaced")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compose-url", help="Nginx URL for a running Compose stack")

@@ -96,3 +96,4 @@ Open forwarded port 8080 in the browser (or `http://localhost:8080` locally). On
 - 5:00 — Browser health check and takeaways
 
 A video with both **webcam/face and screen** is required. The optional GitHub Actions test run does **not** replace the video.
+

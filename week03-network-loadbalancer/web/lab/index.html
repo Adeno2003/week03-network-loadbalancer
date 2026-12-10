@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Test real round-robin requests through an Nginx gateway to two private Docker backends.">
+  <title>Network Lab · Load Balancing & Isolation</title>
+  <link rel="stylesheet" href="/lab/styles.css">
+  <script src="/lab/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the lab</a>
+  <header class="site-header">
+    <a class="brand" href="/lab/" aria-label="Network Lab home"><span class="brand-mark" aria-hidden="true">N</span><span>Network<span class="brand-light">Lab</span></span></a>
+    <nav aria-label="Page navigation"><a href="#traffic">Traffic test</a><a href="#requests">Requests</a><a href="#failover">Failover</a></nav>
+    <span class="course-tag">WEEK 03 · NETWORKING</span>
+  </header>
+
+  <main id="main">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow">DOCKER NETWORKS + NGINX</p>
+        <h1 id="page-title">One gateway.<br><span>Two private backends.</span></h1>
+        <p class="intro-description">Follow each request through the load balancer. See the distribution, test a stopped backend, and inspect the real HTTP responses.</p>
+        <div class="stack-tags" aria-label="Configured technology"><span>Round-robin</span><span>Private bridge</span><span>Service discovery</span></div>
+      </div>
+      <aside class="topology" aria-labelledby="topology-heading">
+        <div class="topology-heading"><h2 id="topology-heading">Configured topology</h2><span>2 subnets</span></div>
+        <div class="public-zone"><div class="zone-label"><strong>Public subnet</strong><code>172.30.10.0/24</code></div><div class="ingress-node">Host <span aria-hidden="true">→</span> <code>127.0.0.1:8080</code></div></div>
+        <div class="gateway-node"><strong>NGINX</strong><span>Connected to public + private</span></div>
+        <div class="private-zone"><div class="zone-label"><strong>Private subnet</strong><code>172.30.20.0/24</code></div><div class="backend-nodes"><div><span class="node-dot backend-one" aria-hidden="true"></span><strong>backend1</strong><code>:3000</code></div><div><span class="node-dot backend-two" aria-hidden="true"></span><strong>backend2</strong><code>:3000</code></div></div></div>
+        <p class="topology-note">Only the gateway publishes a host port. Both application instances are attached to the private network.</p>
+      </aside>
+    </section>
+
+    <div class="lab-grid">
+      <div class="work-area">
+        <section id="traffic" class="panel traffic-panel" aria-labelledby="traffic-heading">
+          <div class="section-heading"><div><p class="step-label">01 / SEND TRAFFIC</p><h2 id="traffic-heading">Watch the requests move</h2></div><span class="quiet-label">Sequential requests</span></div>
+          <p class="section-description">A batch sends ten real requests, one at a time. Counters show the latest batch. Nothing runs automatically.</p>
+          <div class="traffic-actions"><button id="send-ten" type="button" class="button button-primary">Send 10 Requests <span aria-hidden="true">↗</span></button><button id="send-one" type="button" class="button button-secondary">Send One Request</button></div>
+          <div class="backend-stats">
+            <article class="backend-stat one"><div class="stat-heading"><h3><span class="node-dot backend-one" aria-hidden="true"></span>Backend 1</h3><code>backend1</code></div><div class="stat-value"><span id="backend1-count">0</span><span>responses</span></div><progress id="backend1-share" max="10" value="0" aria-label="Backend 1 responses in this batch"></progress></article>
+            <article class="backend-stat two"><div class="stat-heading"><h3><span class="node-dot backend-two" aria-hidden="true"></span>Backend 2</h3><code>backend2</code></div><div class="stat-value"><span id="backend2-count">0</span><span>responses</span></div><progress id="backend2-share" max="10" value="0" aria-label="Backend 2 responses in this batch"></progress></article>
+          </div>
+          <p id="batch-summary" class="batch-summary" role="status" aria-live="polite">No requests sent. Start a batch to see real results.</p>
+        </section>
+
+        <section id="requests" class="panel requests-panel" aria-labelledby="requests-heading">
+          <div class="section-heading"><div><p class="step-label">02 / FOLLOW EACH REQUEST</p><h2 id="requests-heading">Request ledger</h2></div><span id="request-count" class="quiet-label">0 requests</span></div>
+          <div class="table-scroll" tabindex="0" aria-label="Scrollable request results">
+            <table><caption class="visually-hidden">HTTP status, backend identity, hostname, and upstream connection for each request</caption><thead><tr><th scope="col">#</th><th scope="col">HTTP</th><th scope="col">Backend</th><th scope="col">Hostname</th><th scope="col">Connection</th></tr></thead><tbody id="request-rows"></tbody></table>
+          </div>
+          <p id="empty-ledger" class="empty-ledger">Your request results will appear here.</p>
+          <p class="table-note">The connection identifier comes from the backend. Repeated identifiers can show an upstream connection being reused.</p>
+        </section>
+
+        <section id="failover" class="panel failover-panel" aria-labelledby="failover-heading">
+          <div class="section-heading"><div><p class="step-label">03 / TEST A FAILURE</p><h2 id="failover-heading">Keep the gateway running</h2></div></div>
+          <p class="section-description">Run these commands in your project directory. After each step, return here and send another batch.</p>
+          <ol class="failover-steps"><li><div><h3>Stop the first backend</h3><p>Requests should be served by the remaining instance.</p></div><code>docker compose stop backend1</code></li><li><div><h3>Bring it back</h3><p>Allow a few seconds for recovery, then look for both backend IDs again.</p></div><code>docker compose start backend1</code></li></ol>
+          <p class="scope-note">This is a local HTTP demonstration. Successful retries in a measured test do not guarantee zero loss for every failure. The single gateway and Docker host remain shared dependencies.</p>
+        </section>
+      </div>
+
+      <aside class="inspection-area" aria-label="Response inspection">
+        <section class="health-panel" aria-labelledby="health-heading"><div class="section-heading compact"><h2 id="health-heading">Gateway health</h2><span id="health-status" class="health-badge">Not checked</span></div><code class="health-path">GET /healthz</code><p id="health-description">Check that Nginx is responding. This does not independently check every backend.</p><button id="check-health" type="button" class="button button-secondary">Check Gateway Health</button></section>
+        <section class="response-panel" aria-labelledby="response-heading"><div class="response-heading"><div><p class="step-label">04 / INSPECT</p><h2 id="response-heading">Server response</h2></div><span id="response-status" class="http-badge">READY</span></div><p id="response-request" class="response-request">Choose a request to see its result.</p><pre id="response-body" tabindex="0" aria-label="Latest response JSON">No request yet.</pre><dl class="response-metadata"><div><dt>Load balancer</dt><dd id="response-gateway">Not received</dd></div><div><dt>Backend</dt><dd id="response-backend">Not received</dd></div><div><dt>Upstream connection</dt><dd id="response-connection">Not received</dd></div></dl><p id="response-summary" class="response-summary">Status codes and values come from the actual response.</p></section>
+        <section class="inspect-guide" aria-labelledby="inspect-heading"><h2 id="inspect-heading">Make the test visible</h2><p>Press <kbd>F12</kbd> or open Developer Tools. In <strong>Network</strong>, inspect the requests to <code>/</code> and check their status, response headers, and backend IDs.</p><p>In <strong>Console</strong>, check for unexpected errors. The terminal provides the container state and Nginx routing logs.</p><div class="boundary-note"><strong>Network boundary</strong><p>Backend ports are not published on the host. The automated QA script also checks the private network boundary.</p></div></section>
+      </aside>
+    </div>
+    <p id="app-status" class="app-status" role="status" aria-live="polite">Ready. No test requests have been sent.</p>
+  </main>
+  <footer><span>Network Lab</span><p>Public ingress. Private application tier. Observable requests.</p><span>Week 03 · AI-assisted</span></footer>
+</body>
+</html>

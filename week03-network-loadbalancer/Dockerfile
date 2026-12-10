@@ -1,5 +1,8 @@
-FROM python:3.12-alpine
+FROM python:3.12.16-slim-bookworm
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
-COPY app.py .
+COPY --chown=10001:10001 app.py .
+USER 10001:10001
 EXPOSE 3000
 CMD ["python", "-u", "app.py"]
+

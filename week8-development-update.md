@@ -1,8 +1,22 @@
-# Week 8 Development Update
+# Week 8 – Nginx retry logs
 
 **Project** — Docker Network Load Balancer  
 **Focus** — Nginx retry logs  
 **Total hours** — [Enter actual total. Course target is about 3 hours.]
+
+## Goal
+
+Use Nginx logs to see what happened to a request during an outage.
+
+## Test procedure
+
+During a local test with one backend stopped, call `/healthz` and run `docker compose logs --tail=30 nginx`. Match the response to its access log entry.
+
+**Expected result** — If Nginx retries a request, the matching entry can show more than one upstream address and the final HTTP status.
+
+**Recorded result** — CI confirmed failover and collected logs. The individual retry log entry still needs to be captured for this exercise.
+
+**Testing evidence** — [Week 8 runbook](https://github.com/Adeno2003/week03-network-loadbalancer/pull/9/files) · [CI log collection](https://github.com/Adeno2003/week03-network-loadbalancer/actions/runs/47058329720/job/144087247484)
 
 ## Task breakdown
 

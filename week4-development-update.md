@@ -1,8 +1,22 @@
-# Week 4 Development Update
+# Week 4 – Backend failure and recovery
 
 **Project** — Docker Network Load Balancer  
 **Focus** — Backend failure and recovery  
 **Total hours** — [Enter actual total. Course target is about 3 hours.]
+
+## Goal
+
+Check whether users can still reach the application if one backend stops.
+
+## Test procedure
+
+Start Compose from the application directory. Run `docker compose stop backend1`, call `curl -fsS http://localhost:8080/healthz`, then run `docker compose start backend1` and check `docker compose ps`.
+
+**Expected result** — Nginx returns HTTP 200 from Backend 2 during the outage. Both backends become healthy after restart.
+
+**Recorded result** — The original test report records both checks as passed.
+
+**Testing evidence** — [Week 4 test results](https://github.com/Adeno2003/week03-network-loadbalancer/pull/3/files) · [Issue #4](https://github.com/Adeno2003/week03-network-loadbalancer/issues/4)
 
 ## Task breakdown
 

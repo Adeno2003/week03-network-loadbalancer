@@ -1,0 +1,40 @@
+name: Load balancer architecture checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: week03-network-loadbalancer
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test HTTP API across two Python backends
+        run: python3 verify_checks.py
+      - name: Generate disposable test credentials
+        run: |
+          python3 - <<'PY' >> "$GITHUB_ENV"
+          import secrets
+          for owner in ("ALICE", "BOB"):
+              print(f"CHECKS_TOKEN_{owner}={secrets.token_hex(24)}")
+          PY
+      - name: Start Nginx and the private backends
+        run: docker compose up --build --wait --wait-timeout 90
+      - name: Verify Nginx routing, isolation, and persisted state during failover
+        run: python3 verify_checks.py --compose-url http://127.0.0.1:8080
+      - name: Collect diagnostics
+        if: always()
+        run: |
+          docker compose ps --all
+          docker compose logs --no-color --tail=50
+      - name: Remove test containers and test data
+        if: always()
+        run: docker compose down --volumes

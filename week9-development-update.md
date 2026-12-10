@@ -1,8 +1,22 @@
-# Week 9 Development Update
+# Week 9 – Backend return to rotation
 
 **Project** — Docker Network Load Balancer  
 **Focus** — Backend recovery and return to rotation  
 **Total hours** — [Enter actual total. Course target is about 3 hours.]
+
+## Goal
+
+Verify that Backend 1 serves traffic again after recovery.
+
+## Test procedure
+
+Restart Backend 1 after stopping it in the failover exercise. Wait for its Compose health check, then make repeated requests to `/healthz` through Nginx.
+
+**Expected result** — Backend 1 becomes healthy and appears again in a successful Nginx response.
+
+**Recorded result** — CI passed the return-to-rotation check. The later architecture test also verified that Backend 1 could read a record updated during the outage.
+
+**Testing evidence** — [Week 9 runbook](https://github.com/Adeno2003/week03-network-loadbalancer/pull/6/files) · [Recovery evidence](https://github.com/Adeno2003/week03-network-loadbalancer/actions/runs/48452603951/job/148832364254)
 
 ## Task breakdown
 

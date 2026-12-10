@@ -1,5 +1,7 @@
 # Week 2 — Architecture Review
 
+> **Submission scope** — Reference for the original load balancer. Count tasks and hours toward the project only if they were completed separately from the hands-on assignment. The separate project implementation is [PR #12](https://github.com/Adeno2003/week03-network-loadbalancer/pull/12) and its verification is [PR #13](https://github.com/Adeno2003/week03-network-loadbalancer/pull/13).
+
 **Project:** Docker Network Load Balancer  
 **Existing repository:** https://github.com/Adeno2003/week03-network-loadbalancer
 

@@ -1,4 +1,3 @@
-
 # Week 3 – Load Balancer Testing
 
 ## Project
@@ -59,7 +58,16 @@ I learned how to test server health, load balancing, and network security. I als
 This week, I created a testing plan and tested my Nginx load balancer. All three tests passed. I confirmed that both Python backend servers received requests and that only Nginx published a host port.
 
 ## Next Steps
-My next step is to save screenshots of my test results, update my pull request, and submit my Week 3 development update.
+Test whether the service remains reachable when one backend stops, then verify that the backend returns to service. [Week 4 results](https://github.com/Adeno2003/week03-network-loadbalancer/blob/Bustervro-patch-1/week4-development-update.md)
 
 ## Testing Evidence
-The GitHub Actions workflow completed successfully. Screenshots of the health check, load balancing results, and container port configuration can be used as testing evidence.
+The [original Week 3 GitHub Actions run](https://github.com/Adeno2003/week03-network-loadbalancer/actions/runs/42390943153) succeeded. The original report recorded five responses from each backend. The workflow requested ten responses and displayed the container port mappings. A [later integration run](https://github.com/Adeno2003/week03-network-loadbalancer/actions/runs/47058329720/job/144087247484) independently asserted that both backends received traffic and neither published a host port.
+
+## Week 3 development update
+
+- **Total hours** — 4 hours
+- **Task breakdown** — Testing documentation (1 hour), GitHub Actions (1 hour), results review and PR merge (1 hour), and peer PR review (1 hour), as reported in the Week 3 development update.
+- **Branch and pull request** — [Testing branch](https://github.com/Adeno2003/week03-network-loadbalancer/tree/week3-testing) · [Merged PR #2](https://github.com/Adeno2003/week03-network-loadbalancer/pull/2)
+- **Issue** — Add the original Week 3 issue link if available. [Issue #4](https://github.com/Adeno2003/week03-network-loadbalancer/issues/4) tracks the follow-up failover work.
+- **Wiki** — [Project testing index](https://github.com/Adeno2003/week03-network-loadbalancer/wiki)
+- **Evidence to add** — Test screenshots and the two peer PR review links with findings, screenshots, and recordings.

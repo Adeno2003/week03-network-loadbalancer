@@ -18,6 +18,11 @@ services:
     build: .
     environment:
       SERVER_ID: backend1
+      CHECKS_DB: /data/checks.sqlite3
+      CHECKS_TOKEN_ALICE: ${CHECKS_TOKEN_ALICE:-}
+      CHECKS_TOKEN_BOB: ${CHECKS_TOKEN_BOB:-}
+    volumes:
+      - check_data:/data
     expose:
       - "3000"
     networks:
@@ -32,6 +37,11 @@ services:
     build: .
     environment:
       SERVER_ID: backend2
+      CHECKS_DB: /data/checks.sqlite3
+      CHECKS_TOKEN_ALICE: ${CHECKS_TOKEN_ALICE:-}
+      CHECKS_TOKEN_BOB: ${CHECKS_TOKEN_BOB:-}
+    volumes:
+      - check_data:/data
     expose:
       - "3000"
     networks:
@@ -54,3 +64,6 @@ networks:
     ipam:
       config:
         - subnet: 172.30.20.0/24
+
+volumes:
+  check_data:

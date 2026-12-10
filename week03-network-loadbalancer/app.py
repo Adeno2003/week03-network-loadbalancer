@@ -2,13 +2,20 @@ import json
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+from checks import CheckRoutes
+
 SERVER_ID = os.getenv("SERVER_ID", "unknown-backend")
 PORT = int(os.getenv("PORT", "3000"))
 
 
-class Handler(BaseHTTPRequestHandler):
+class Handler(CheckRoutes, BaseHTTPRequestHandler):
+    server_id = SERVER_ID
+    timeout = 5
+
     def do_GET(self):
         path = self.path.split("?", 1)[0]
+        if self.handle_checks("GET", path):
+            return
         if path == "/favicon.ico":
             self.send_response(204)
             self.send_header("Content-Length", "0")

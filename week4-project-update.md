@@ -14,7 +14,7 @@ Make a record written by one replica available through the other.
 
 ## Assigned issue and progress
 
-- **Issue** — [Add the assigned project issue link.]
+- **Issue** — [Project Issue #16](https://github.com/Adeno2003/week03-network-loadbalancer/issues/16)
 - **Progress summary** — Add a shared Docker volume and store records in SQLite. Write through one process and read the same record through the other.
 - **Result** — The two-process check passed with a shared database file. The Compose configuration mounts the same named volume in both replicas.
 - **Key learning** — A database shared by both backends makes application state independent of which replica serves the request.

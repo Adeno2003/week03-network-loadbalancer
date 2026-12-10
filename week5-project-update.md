@@ -14,7 +14,7 @@ Require a valid configured credential before accessing records.
 
 ## Assigned issue and progress
 
-- **Issue** — [Add the assigned project issue link.]
+- **Issue** — [Project Issue #16](https://github.com/Adeno2003/week03-network-loadbalancer/issues/16)
 - **Progress summary** — Read the bearer credential, match it to a configured owner, and check missing and invalid credentials.
 - **Result** — The test received HTTP 401 for requests with missing or invalid credentials.
 - **Key learning** — Authentication derives the record owner from the verified credential. The request body only contains the note.

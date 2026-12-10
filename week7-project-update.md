@@ -14,7 +14,7 @@ Allow a client to repeat the same save request without creating duplicate record
 
 ## Assigned issue and progress
 
-- **Issue** — [Add the assigned project issue link.]
+- **Issue** — [Project Issue #16](https://github.com/Adeno2003/week03-network-loadbalancer/issues/16)
 - **Progress summary** — Use PUT and an upsert on the owner-and-ID key. Send the same valid request twice and read back the saved note.
 - **Result** — Both PUT requests succeeded and reading the key returned the expected note.
 - **Key learning** — A stable record ID and an upsert let a repeated save target the same row.

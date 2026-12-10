@@ -14,7 +14,7 @@ Keep each user's saved records separate even when they use the same check ID.
 
 ## Assigned issue and progress
 
-- **Issue** — [Add the assigned project issue link.]
+- **Issue** — [Project Issue #16](https://github.com/Adeno2003/week03-network-loadbalancer/issues/16)
 - **Progress summary** — Use the owner and ID as the database key. Verify that Bob cannot read Alice's record and can create his own record with the same ID.
 - **Result** — The ownership tests passed. Bob first received HTTP 404 and then retrieved his own note after saving it.
 - **Key learning** — Scoping both database writes and reads to the authenticated owner enforces access at the point where records are stored.

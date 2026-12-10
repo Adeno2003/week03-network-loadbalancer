@@ -14,7 +14,7 @@ Store and retrieve a test note through a new API endpoint.
 
 ## Assigned issue and progress
 
-- **Issue** — [Add the assigned project issue link.]
+- **Issue** — [Project Issue #16](https://github.com/Adeno2003/week03-network-loadbalancer/issues/16)
 - **Progress summary** — Implement PUT and GET for a check ID, verify the JSON body, and reject invalid notes.
 - **Result** — The endpoint validates the ID, bounds the request size, and returns an error for an empty note. A valid note can be saved and fetched.
 - **Key learning** — Request validation establishes a consistent API contract across both replicas.

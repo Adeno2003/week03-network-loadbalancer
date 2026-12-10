@@ -14,7 +14,7 @@ Define a project that lets developers save load-balancer test notes and read the
 
 ## Assigned issue and progress
 
-- **Issue** — [Add the assigned project issue link.]
+- **Issue** — [Project Issue #16](https://github.com/Adeno2003/week03-network-loadbalancer/issues/16)
 - **Progress summary** — Decide where to store shared records, how requests reach the replicas, and how the system identifies the record owner.
 - **Result** — Nginx routes to two private Python replicas. Both mount a single-host volume for SQLite. The browser or CLI client sends credentials with each API request.
 - **Key learning** — The shared volume preserves records across replica replacement on one Docker host. A second host would need a storage design that works across hosts.

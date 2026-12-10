@@ -14,7 +14,7 @@ Verify that clients can update already saved state when one backend is down.
 
 ## Assigned issue and progress
 
-- **Issue** — [Add the assigned project issue link.]
+- **Issue** — [Project Issue #16](https://github.com/Adeno2003/week03-network-loadbalancer/issues/16)
 - **Progress summary** — Save a note, stop Backend 1, read the saved note through Backend 2, and write a replacement note through Backend 2.
 - **Result** — The Nginx and Compose test passed the read and update during the outage.
 - **Key learning** — An HTTP 200 response shows availability. Reading and updating the same record also verifies continuity of application state.

@@ -14,7 +14,7 @@ Verify that a recovered backend serves the newest version of a saved record.
 
 ## Assigned issue and progress
 
-- **Issue** — [Add the assigned project issue link.]
+- **Issue** — [Project Issue #16](https://github.com/Adeno2003/week03-network-loadbalancer/issues/16)
 - **Progress summary** — Restart Backend 1 after updating the note through Backend 2. Poll through Nginx until Backend 1 serves the updated value.
 - **Result** — The recovery check passed. The restarted backend returned the value written during the outage.
 - **Key learning** — A healthy container can accept requests again. Checking the updated value verifies that the recovered service sees current data.

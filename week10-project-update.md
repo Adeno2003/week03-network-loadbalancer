@@ -14,7 +14,7 @@ Make the project acceptance tests repeatable and check whether data survives con
 
 ## Assigned issue and progress
 
-- **Issue** — [Add the assigned project issue link.]
+- **Issue** — [Project Issue #16](https://github.com/Adeno2003/week03-network-loadbalancer/issues/16)
 - **Progress summary** — Run the API tests locally and through Nginx in GitHub Actions. Save a record, recreate the Compose containers with the named volume intact, and read the record through Nginx.
 - **Result** — The original architecture CI run passed. The new volume-retention check has its own result in this PR's Checks tab.
 - **Key learning** — Container replacement tests storage persistence across a stronger lifecycle change than restarting one replica.

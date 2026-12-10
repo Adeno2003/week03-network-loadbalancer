@@ -1,5 +1,7 @@
 # Week 9 – Backend return to rotation
 
+> **Submission scope** — Reference for the original load balancer. Count tasks and hours toward the project only if they were completed separately from the hands-on assignment. The separate project implementation is [PR #12](https://github.com/Adeno2003/week03-network-loadbalancer/pull/12) and its verification is [PR #13](https://github.com/Adeno2003/week03-network-loadbalancer/pull/13).
+
 **Project** — Docker Network Load Balancer  
 **Focus** — Backend recovery and return to rotation  
 **Total hours** — [Enter actual total. Course target is about 3 hours.]

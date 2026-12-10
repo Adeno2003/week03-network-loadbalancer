@@ -4,7 +4,7 @@
 
 ChatGPT reviewed the existing repository and preserved its working configuration from [commit `5e7493c`](https://github.com/Adeno2003/week03-network-loadbalancer/tree/5e7493c077bb8fd37daec659ea37eb33f3103243/week03-network-loadbalancer) in [audit/pre-revision](../audit/pre-revision). The corrections below address omissions in that actual source. They are not claimed to have been discovered or patched independently by the student.
 
-**Runtime verification status: pending the GitHub Actions run.** The 12 static configuration checks passed locally. Docker is unavailable in the editing environment, so local inspection alone does not establish failover, traffic distribution, or host isolation. The baseline script and corrected-topology QA will produce the runtime evidence referenced below. Update this status from the actual result before submission.
+**Verification completed:** [GitHub Actions run 48474636445](https://github.com/Adeno2003/week03-network-loadbalancer/actions/runs/48474636445) passed on December 9, 2026 Pacific, testing commit [`51532f9`](https://github.com/Adeno2003/week03-network-loadbalancer/commit/51532f91e67ecda86f8c31ad8a0e0412b0d84f1a). The saved evidence contains [12 passing static tests](evidence/static-results.xml), [11 passing Docker runtime checks](evidence/runtime-report.json), and [2 passing Chromium tests](evidence/browser-results.xml). Runtime execution used Docker Engine **29.4.2** and Compose **5.1.3** on the CI host.
 
 ## What the existing configuration already did correctly
 
@@ -18,7 +18,7 @@ The older [audit/initial-compose.yml](../audit/initial-compose.yml) is explicitl
 
 **Correction:** the final private bridge additionally sets `com.docker.network.bridge.gateway_mode_ipv4: isolated`. Docker Engine 28.0 introduced this mode for internal networks; it omits the usual host-side bridge address. Backends remain private-only and have no `ports` entries. The gateway publishes only `127.0.0.1:8080:80` by default, limiting the classroom service to the local machine. See [Docker port publishing](https://docs.docker.com/engine/network/port-publishing/) and [Engine 28 release notes](https://docs.docker.com/engine/release-notes/28/).
 
-**Verification:** [baseline_check.py](../audit/baseline_check.py) runs the unchanged old topology, inspects its actual backend IP, and attempts a direct host HTTP request with proxy environment settings disabled. It expects the old backend's **200** response and records failures honestly. The corrected runtime QA then checks unpublished host ports, direct private-IP denial, and denial from a public-only peer, with a successful peer-to-Nginx request as a positive control. These runtime checks are pending until CI finishes.
+**Observed evidence:** [baseline_check.py](../audit/baseline_check.py) ran the unchanged old topology. Its [saved baseline result](evidence/baseline-network.json) records **HTTP 200** from `http://172.30.20.3:3000/healthz` on the native host, despite empty backend host-port bindings. The old bridge retained gateway `172.30.20.1`. The [corrected runtime results](evidence/runtime-report.json) show connections blocked to localhost ports 3000/3001/3002 and both private backend IPs. A public-only peer could reach Nginx with HTTP 200 but could not reach either backend; backend-to-public-peer connections were also blocked. Successful gateway-to-peer traffic verified the peer listener was working.
 
 ## Finding 2 — Service names were resolved only during Nginx startup
 
@@ -26,7 +26,7 @@ The older [audit/initial-compose.yml](../audit/initial-compose.yml) is explicitl
 
 **Correction:** the final configuration adds `zone app_servers 64k`, `resolve` on both upstream entries, and `resolver 127.0.0.11 valid=2s ipv6=off`. Docker documents that address as its embedded DNS on custom networks. The pinned Nginx version supports upstream DNS re-resolution in the open-source edition, a capability available since 1.27.3. See [Docker DNS](https://docs.docker.com/engine/network/) and [Nginx upstream documentation](https://nginx.org/en/docs/http/ngx_http_upstream_module.html).
 
-**Verification:** static tests check the actual directives. Runtime QA must replace a backend with a demonstrably different private IP and observe its return to traffic without restarting Nginx; a restart that happens to retain the same IP would not prove this correction.
+**Observed evidence:** the [changed-IP recovery check](evidence/runtime-report.json) replaced backend1, changing its address from **172.30.20.2 to 172.30.20.4** and its container ID. Ten subsequent responses split **5/5** between both backends, with Nginx's container unchanged. This exercises actual DNS recovery rather than a restart retaining the same IP.
 
 ## Finding 3 — Backend HTTP/1.0 prevented upstream connection reuse
 
@@ -34,18 +34,18 @@ The older [audit/initial-compose.yml](../audit/initial-compose.yml) is explicitl
 
 **Correction:** `Handler.protocol_version` is now `HTTP/1.1`, and responses include accurate `Content-Length`. A diagnostic `X-Backend-Connection` value remains constant for one accepted socket. The backend bounds concurrent connections and closes requests with unsupported methods safely. Nginx explicitly uses HTTP/1.1 and clears the upstream `Connection` header. [Python's HTTP server documentation](https://docs.python.org/3/library/http.server.html#http.server.BaseHTTPRequestHandler.protocol_version) explains the protocol and length requirements; [Nginx keepalive documentation](https://nginx.org/en/docs/http/ngx_http_upstream_module.html#keepalive) explains the proxy settings.
 
-**Verification:** static tests check protocol declarations. The runtime check must see a repeated diagnostic connection value for multiple requests to each backend. This establishes actual reuse rather than inferring it from configuration.
+**Observed evidence:** the [baseline probe](evidence/baseline-network.json) recorded HTTP/1.0. The corrected [ten-request batch](evidence/runtime-report.json) recorded HTTP/1.1, one frontend TCP client port, and the same diagnostic socket ID across all five requests to each respective backend. Both client-to-proxy and proxy-to-backend reuse were observed.
 
 ## Final control and evidence map
 
 | Control | Evidence to inspect |
 | --- | --- |
-| No backend host publishing; correct subnet membership | `tests/test_config.py`, Compose inspection in runtime QA |
-| Stronger host/private boundary | Baseline direct-IP result versus final negative probes |
-| Service discovery after an IP change | Recorded old/new backend IPs and successful recovery |
-| Round-robin, failover, and rejoin | Actual response IDs, counts, status codes, and Nginx logs |
-| Backend connection reuse | Repeated `X-Backend-Connection` IDs |
-| Browser health | Saved HTTP statuses, screenshots, and unhandled-exception count |
+| No backend host publishing; correct subnet membership | [Static results](evidence/static-results.xml) and [runtime inspection](evidence/runtime-report.json) |
+| Stronger host/private boundary | [Baseline direct-IP HTTP 200](evidence/baseline-network.json) versus [final denied probes](evidence/runtime-report.json) |
+| Service discovery after an IP change | [Old/new IPs and recovery](evidence/runtime-report.json), check `changed_ip_dns_recovery` |
+| Round-robin, failover, and rejoin | [Runtime response records](evidence/runtime-report.json): 10 requests split 5/5; 25 failover requests, all HTTP 200 from backend2; restart restored 5/5 |
+| Backend connection reuse | [Repeated socket IDs](evidence/runtime-report.json), check `frontend_and_upstream_keepalive` |
+| Browser health | [Balanced](evidence/browser-balanced.json), [failover](evidence/browser-failover.json), and [recovered](evidence/browser-recovered.json) reports: zero unhandled exceptions or failed network requests |
 
 ## Scope and honest limits
 

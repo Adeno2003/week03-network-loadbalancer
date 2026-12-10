@@ -1,0 +1,50 @@
+{
+  "source_commit": "5e7493c077bb8fd37daec659ea37eb33f3103243",
+  "snapshot": "audit/pre-revision",
+  "project": "week03baseline",
+  "observed_at_utc": "2026-12-10T04:47:54.565048+00:00",
+  "status": "expected_baseline_gap_reproduced",
+  "note": "Existing source is executed unchanged; only the dedicated baseline Compose project is cleaned up.",
+  "source_sha256": {
+    "docker-compose.yml": "70fafd00c565a242ed40e33bd22cbc4fcace00063486c1eb105b7ef4a2efc8b1",
+    "nginx.conf": "6d78ab526e3cf41b385637b24e6b1085dfd9101acd8366e852efb8c3c5531a17",
+    "app.py": "b3f7278a01770f465a4478d3c729f8b675aa0f243f9b955847791f39c4623c5f",
+    "Dockerfile": "50798d1cfee5617fb63d9beb7c9f513ac731ed7aad3a36ad7b29f91f32ac6b4a"
+  },
+  "source_findings": {
+    "runtime_upstream_resolve_configured": false,
+    "shared_upstream_zone_configured": false,
+    "explicit_resolver_configured": false,
+    "backend_explicit_http_1_1": false,
+    "interpretation": "The existing code lacks runtime DNS configuration and inherits BaseHTTPRequestHandler's HTTP/1.0 default. These are source findings; no DNS-change outage or exploit is claimed by this check."
+  },
+  "docker_engine_version": "29.4.2",
+  "compose_version": "5.1.3",
+  "startup_output": "#1 [internal] load local bake definitions\n#1 reading from stdin 1.34kB done\n#1 DONE 0.0s\n\n#2 [backend1 internal] load build definition from Dockerfile\n#2 transferring dockerfile: 131B done\n#2 DONE 0.0s\n\n#3 [auth] library/python:pull token for registry-1.docker.io\n#3 DONE 0.0s\n\n#4 [backend1 internal] load metadata for docker.io/library/python:3.12-alpine\n#4 DONE 0.4s\n\n#5 [backend2 internal] load .dockerignore\n#5 transferring context: 2B done\n#5 DONE 0.0s\n\n#6 [backend2 internal] load build context\n#6 transferring context: 1.18kB done\n#6 DONE 0.0s\n\n#7 [backend2 1/3] FROM docker.io/library/python:3.12-alpine@sha256:f78d4aeebc7903c6a445e7480e2d765dc0f67e6d235564e66f1f556172e60612\n#7 resolve docker.io/library/python:3.12-alpine@sha256:f78d4aeebc7903c6a445e7480e2d765dc0f67e6d235564e66f1f556172e60612 0.0s done\n#7 sha256:07dc6d8c223296d4c51a7d17f41a90e0ce0533e810173ea077b0b06ca4787716 249B / 249B 0.0s done\n#7 sha256:523f0a6ad4f4bbf929603cf606f8a57fdc936f2f5849f160be47f4ff30663503 412.01kB / 412.01kB 0.1s done\n#7 sha256:523f0a6ad4f4bbf929603cf606f8a57fdc936f2f5849f160be47f4ff30663503 412.01kB / 412.01kB 0.1s done\n#7 sha256:bdcb1ad7561a21125e6ea1133cf191cceff6142132040ae9590829b5f3a08ec6 13.80MB / 13.80MB 0.1s done\n#7 sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 3.87MB / 3.87MB 0.1s done\n#7 extracting sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 0.1s done\n#7 extracting sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 0.1s done\n#7 extracting sha256:523f0a6ad4f4bbf929603cf606f8a57fdc936f2f5849f160be47f4ff30663503 0.1s done\n#7 extracting sha256:523f0a6ad4f4bbf929603cf606f8a57fdc936f2f5849f160be47f4ff30663503 0.1s done\n#7 extracting sha256:bdcb1ad7561a21125e6ea1133cf191cceff6142132040ae9590829b5f3a08ec6\n#7 extracting sha256:bdcb1ad7561a21125e6ea1133cf191cceff6142132040ae9590829b5f3a08ec6 0.4s done\n#7 extracting sha256:bdcb1ad7561a21125e6ea1133cf191cceff6142132040ae9590829b5f3a08ec6 0.4s done\n#7 extracting sha256:07dc6d8c223296d4c51a7d17f41a90e0ce0533e810173ea077b0b06ca4787716 done\n#7 DONE 0.7s\n\n#8 [backend1 2/3] WORKDIR /app\n#8 DONE 0.6s\n\n#9 [backend2 3/3] COPY app.py .\n#9 DONE 0.0s\n\n#10 [backend1] exporting to image\n#10 exporting layers 0.0s done\n#10 exporting manifest sha256:34869977ff84a86f7a540e6152ec1d573bffab14dedfcde6ec5a3483713f787d done\n#10 exporting config sha256:4ac2830eb437dd3e921db5fb828c4e44de37913e902b091bd8c7e363a775334b done\n#10 exporting attestation manifest sha256:21fbb3b1e99653980fc69c8111398470d0c73e0a36054c1a2a8f842e71805e8f 0.0s done\n#10 exporting manifest list sha256:790666c8b21f4f1cf9cb636943365d2fb9d114cede89ac81b9cd0bebbd27f6e0 done\n#10 naming to docker.io/library/week03baseline-backend1:latest done\n#10 unpacking to docker.io/library/week03baseline-backend1:latest 0.0s done\n#10 DONE 0.1s\n\n#11 [backend2] exporting to image\n#11 exporting layers 0.0s done\n#11 exporting manifest sha256:35bf1c635f7d4ad8cd420930956e5beb76aed0b52aa9ced2c9b1c9a3761d8ad0 done\n#11 exporting config sha256:f3ca61a53724be99f36f4941dc41f312267d7948462839bb9d415e9c9284752a done\n#11 exporting attestation manifest sha256:f8078e6c74ce5a2e699d5122cfe713a1db0dfe1636440e0daa6f62dbc94867d7 0.0s done\n#11 exporting manifest list sha256:642e5d19a9c66c1581de4afda489da0bf191af775aa2c62debb3e75c8a9a956b done\n#11 naming to docker.io/library/week03baseline-backend2:latest done\n#11 unpacking to docker.io/library/week03baseline-backend2:latest 0.0s done\n#11 DONE 0.1s\n\n#12 [backend1] resolving provenance for metadata file\n#12 DONE 0.0s\n\n#13 [backend2] resolving provenance for metadata file\n#13 DONE 0.0s",
+  "backend_host_port_bindings": {},
+  "private_network": {
+    "name": "week03baseline_private_subnet",
+    "driver": "bridge",
+    "internal": true,
+    "options": {},
+    "ipam": [
+      {
+        "Subnet": "172.30.20.0/24",
+        "Gateway": "172.30.20.1"
+      }
+    ]
+  },
+  "direct_host_probe": {
+    "url": "http://172.30.20.3:3000/healthz",
+    "status": 200,
+    "http_version": 10,
+    "body": {
+      "status": "ok",
+      "server": "backend1",
+      "path": "/healthz"
+    }
+  },
+  "container_logs": "nginx-1     | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration\nnginx-1     | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/\nnginx-1     | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh\nbackend2-1  | Starting backend2 on port 3000\nbackend2-1  | 127.0.0.1 - - [10/Dec/2026 04:48:04] \"GET /healthz HTTP/1.1\" 200 -\nnginx-1     | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf\nnginx-1     | 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf\nnginx-1     | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh\nnginx-1     | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh\nnginx-1     | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh\nnginx-1     | /docker-entrypoint.sh: Configuration complete; ready for start up\nbackend1-1  | Starting backend1 on port 3000\nbackend1-1  | 127.0.0.1 - - [10/Dec/2026 04:48:04] \"GET /healthz HTTP/1.1\" 200 -\nbackend1-1  | 172.30.20.1 - - [10/Dec/2026 04:48:05] \"GET /healthz HTTP/1.1\" 200 -",
+  "cleanup_output": "",
+  "cleanup_success": true
+}

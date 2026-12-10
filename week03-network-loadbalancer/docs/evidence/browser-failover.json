@@ -1,0 +1,133 @@
+{
+  "browser": "Chromium",
+  "unhandled_javascript_errors": [],
+  "failed_network_requests": [],
+  "http_responses": [
+    {
+      "path": "/",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": "backend2"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": "backend1"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": "backend2"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": "backend1"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": "backend2"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": "backend1"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": "backend2"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": "backend1"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": "backend2"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": "backend1"
+    },
+    {
+      "path": "/healthz",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": null
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": "backend2"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": "backend2"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": "backend2"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": "backend2"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": "backend2"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": "backend2"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": "backend2"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": "backend2"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": "backend2"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "gateway": "nginx",
+      "backend": "backend2"
+    }
+  ]
+}

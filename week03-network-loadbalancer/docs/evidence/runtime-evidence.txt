@@ -1,0 +1,88 @@
+
+CHECK: docker_and_compose_versions
+PASS: docker_and_compose_versions
+
+CHECK: configuration_syntax
+PASS: configuration_syntax
+
+CHECK: network_membership_and_ports
+PASS: network_membership_and_ports
+
+CHECK: liveness_and_readiness
+PASS: liveness_and_readiness
+
+CHECK: ten_request_round_robin
+round_robin 01/10: HTTP 200 server=backend1 connection=0dfde299c17bc2ef
+round_robin 02/10: HTTP 200 server=backend2 connection=290b3c8e74363d22
+round_robin 03/10: HTTP 200 server=backend1 connection=0dfde299c17bc2ef
+round_robin 04/10: HTTP 200 server=backend2 connection=290b3c8e74363d22
+round_robin 05/10: HTTP 200 server=backend1 connection=0dfde299c17bc2ef
+round_robin 06/10: HTTP 200 server=backend2 connection=290b3c8e74363d22
+round_robin 07/10: HTTP 200 server=backend1 connection=0dfde299c17bc2ef
+round_robin 08/10: HTTP 200 server=backend2 connection=290b3c8e74363d22
+round_robin 09/10: HTTP 200 server=backend1 connection=0dfde299c17bc2ef
+round_robin 10/10: HTTP 200 server=backend2 connection=290b3c8e74363d22
+PASS: ten_request_round_robin
+
+CHECK: frontend_and_upstream_keepalive
+PASS: frontend_and_upstream_keepalive
+
+CHECK: single_backend_failover
+backend1_stopped 01/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 02/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 03/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 04/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 05/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 06/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 07/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 08/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 09/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 10/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 11/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 12/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 13/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 14/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 15/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 16/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 17/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 18/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 19/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 20/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 21/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 22/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 23/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 24/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+backend1_stopped 25/25: HTTP 200 server=backend2 connection=290b3c8e74363d22
+PASS: single_backend_failover
+
+CHECK: restarted_backend_recovery
+restart_recovered 01/10: HTTP 200 server=backend2 connection=290b3c8e74363d22
+restart_recovered 02/10: HTTP 200 server=backend1 connection=142e2b07732e9573
+restart_recovered 03/10: HTTP 200 server=backend2 connection=290b3c8e74363d22
+restart_recovered 04/10: HTTP 200 server=backend1 connection=142e2b07732e9573
+restart_recovered 05/10: HTTP 200 server=backend2 connection=290b3c8e74363d22
+restart_recovered 06/10: HTTP 200 server=backend1 connection=142e2b07732e9573
+restart_recovered 07/10: HTTP 200 server=backend2 connection=290b3c8e74363d22
+restart_recovered 08/10: HTTP 200 server=backend1 connection=142e2b07732e9573
+restart_recovered 09/10: HTTP 200 server=backend2 connection=290b3c8e74363d22
+restart_recovered 10/10: HTTP 200 server=backend1 connection=142e2b07732e9573
+PASS: restarted_backend_recovery
+
+CHECK: host_network_boundary
+PASS: host_network_boundary
+
+CHECK: public_private_peer_boundaries
+PASS: public_private_peer_boundaries
+
+CHECK: changed_ip_dns_recovery
+changed_ip_recovered 01/10: HTTP 200 server=backend2 connection=dc7b1897a1fc7c9c
+changed_ip_recovered 02/10: HTTP 200 server=backend1 connection=ae548104a4a01431
+changed_ip_recovered 03/10: HTTP 200 server=backend2 connection=dc7b1897a1fc7c9c
+changed_ip_recovered 04/10: HTTP 200 server=backend1 connection=ae548104a4a01431
+changed_ip_recovered 05/10: HTTP 200 server=backend2 connection=dc7b1897a1fc7c9c
+changed_ip_recovered 06/10: HTTP 200 server=backend1 connection=ae548104a4a01431
+changed_ip_recovered 07/10: HTTP 200 server=backend2 connection=dc7b1897a1fc7c9c
+changed_ip_recovered 08/10: HTTP 200 server=backend1 connection=ae548104a4a01431
+changed_ip_recovered 09/10: HTTP 200 server=backend2 connection=dc7b1897a1fc7c9c
+changed_ip_recovered 10/10: HTTP 200 server=backend1 connection=ae548104a4a01431
+PASS: changed_ip_dns_recovery

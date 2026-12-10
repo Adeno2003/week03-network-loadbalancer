@@ -1,0 +1,4 @@
+NAME                   IMAGE                 COMMAND                  SERVICE    CREATED              STATUS                        PORTS
+week03lab-backend1-1   week03lab-backend1    "python -u app.py"       backend1   51 seconds ago       Up 11 seconds (healthy)       3000/tcp
+week03lab-backend2-1   week03lab-backend2    "python -u app.py"       backend2   About a minute ago   Up About a minute (healthy)   3000/tcp
+week03lab-nginx-1      nginx:1.30.9-alpine   "nginx -g 'daemon of…"   nginx      About a minute ago   Up About a minute (healthy)   127.0.0.1:8080->80/tcp

@@ -1,0 +1,95 @@
+{
+  "repository": "Adeno2003/week03-network-loadbalancer",
+  "tested_commit": "51532f91e67ecda86f8c31ad8a0e0412b0d84f1a",
+  "workflow_run_id": 48474636445,
+  "workflow_run_number": 8,
+  "workflow_job_id": 148907082330,
+  "run_url": "https://github.com/Adeno2003/week03-network-loadbalancer/actions/runs/48474636445",
+  "artifact_id": 16367692704,
+  "artifact_name": "week03-qa-evidence",
+  "run_completed_at_utc": "2026-12-10T04:49:55Z",
+  "run_completed_at_pacific": "2026-12-09T20:49:55-08:00",
+  "conclusion": "success",
+  "files": [
+    {
+      "path": "baseline-network.json",
+      "bytes": 6713,
+      "sha256": "d699aa8ca95754e019db4fa49a591c5166dffcca112186d10ad15156b1dde549"
+    },
+    {
+      "path": "baseline-network.txt",
+      "bytes": 587,
+      "sha256": "9b5dfcb67a3bd8141711df31e72ecbe94c4a8453961daaa1b5db8e87311d34b4"
+    },
+    {
+      "path": "browser-balanced.json",
+      "bytes": 1193,
+      "sha256": "d45713fec29117115cb42a94fc156940e11021d0172e59e2a8ac004ab43984ad"
+    },
+    {
+      "path": "browser-balanced.png",
+      "bytes": 278175,
+      "sha256": "6ce4764dd0c8c1fdd26632da7301a386c55aba74ed4809675657a379c7efba24"
+    },
+    {
+      "path": "browser-failover.json",
+      "bytes": 2371,
+      "sha256": "0f664ef360fb4b9d52688fe09539e5e2d3d2101d5ac7cc4913d79ea797be1cad"
+    },
+    {
+      "path": "browser-failover.png",
+      "bytes": 279858,
+      "sha256": "7db22bea048f302af78c18fe9d1378161514696d02289238eafaf52761a882ca"
+    },
+    {
+      "path": "browser-mobile.json",
+      "bytes": 1193,
+      "sha256": "d45713fec29117115cb42a94fc156940e11021d0172e59e2a8ac004ab43984ad"
+    },
+    {
+      "path": "browser-mobile.png",
+      "bytes": 242316,
+      "sha256": "51488ea8cc31483ac01292481e9c688c3c4d8033c6f0b9c2496b995abaddd180"
+    },
+    {
+      "path": "browser-recovered.json",
+      "bytes": 3441,
+      "sha256": "e90f1a8e1df5581cfd35638cd51b1e359bed4435d35887ff05a31a06961a35ba"
+    },
+    {
+      "path": "browser-recovered.png",
+      "bytes": 278653,
+      "sha256": "ea289705007a150dc42aef964303a1dda62904b8ffbc3cb2a7ef0d805e879c64"
+    },
+    {
+      "path": "browser-results.xml",
+      "bytes": 505,
+      "sha256": "dbe831dc4a024cc0158d009b92ff57b31b465f15282393a3d4170babcb90ee04"
+    },
+    {
+      "path": "compose-status.txt",
+      "bytes": 577,
+      "sha256": "941cc9fe5afe1e73fc69f33956242ba469203c875f66deac73ddb7aeb6706b66"
+    },
+    {
+      "path": "nginx-logs.txt",
+      "bytes": 28190,
+      "sha256": "59e6d04876c935840a390f02c699b1dc3399a2a164ca7c0f5fe4f9073d1f47df"
+    },
+    {
+      "path": "runtime-evidence.txt",
+      "bytes": 4959,
+      "sha256": "66c939a3d11e71cf5d1ec19c2d77c7dfcfc35dc61d5c142461583c4b071f3e22"
+    },
+    {
+      "path": "runtime-report.json",
+      "bytes": 33362,
+      "sha256": "48a4be97525effcda98c91c77b26777aa7d1ecf247a015b6e319f24f9a4f667b"
+    },
+    {
+      "path": "static-results.xml",
+      "bytes": 1726,
+      "sha256": "89c834c77ecfc629b91f95c9560ffcd99b4a9c195dce8d89f8941dbc73b778ba"
+    }
+  ]
+}

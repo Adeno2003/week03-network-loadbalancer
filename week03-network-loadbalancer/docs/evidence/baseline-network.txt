@@ -1,0 +1,12 @@
+Existing topology baseline audit
+Source commit: 5e7493c077bb8fd37daec659ea37eb33f3103243
+Observed UTC: 2026-12-10T04:47:54.565048+00:00
+Docker Engine: 29.4.2
+Result: expected_baseline_gap_reproduced
+Dedicated project cleanup succeeded: True
+Direct host probe: http://172.30.20.3:3000/healthz -> HTTP 200
+Returned backend: backend1
+Backend response protocol: HTTP/1.0
+Backend published ports: {}
+Interpretation: internal:true alone did not prevent this native Docker host reaching the backend IP.
+Runtime DNS and protocol source findings are recorded separately in baseline-network.json.

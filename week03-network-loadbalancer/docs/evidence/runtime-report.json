@@ -1,0 +1,1330 @@
+{
+  "started_at_utc": "2026-12-10T04:48:30.110565+00:00",
+  "checks": [
+    {
+      "name": "docker_and_compose_versions",
+      "status": "PASS",
+      "detail": {
+        "docker_engine": "29.4.2",
+        "compose": "5.1.3",
+        "host_port": 8080,
+        "project": "week03lab"
+      }
+    },
+    {
+      "name": "configuration_syntax",
+      "status": "PASS",
+      "detail": {
+        "compose": "valid",
+        "nginx": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful"
+      }
+    },
+    {
+      "name": "network_membership_and_ports",
+      "status": "PASS",
+      "detail": {
+        "public": "week03lab_public_subnet",
+        "private": "week03lab_private_subnet",
+        "bindings": {
+          "80/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "8080"
+            }
+          ]
+        },
+        "backends": {
+          "backend1": {
+            "id": "eb0ad27c89836e94d80221f4db9b78e836c1bdb701bcc31a36907d9f1d07f13e",
+            "ip": "172.30.20.2",
+            "image": "sha256:30c33772e5ae64c0196eec2eb3e68b995a773fa3ec82cff3cd3a507afbde08fd"
+          },
+          "backend2": {
+            "id": "b551eb5534b0acb18984e53046c819f83bf7ae44afcfb12feeab36ac0cf3e687",
+            "ip": "172.30.20.1",
+            "image": "sha256:8aeb8b4374994e31628bea4c6105307d7646761daa260d00856b5a9a316203ee"
+          }
+        }
+      }
+    },
+    {
+      "name": "liveness_and_readiness",
+      "status": "PASS",
+      "detail": {
+        "liveness": 200,
+        "backend_readiness": 200
+      }
+    },
+    {
+      "name": "ten_request_round_robin",
+      "status": "PASS",
+      "detail": {
+        "backend1": 5,
+        "backend2": 5
+      }
+    },
+    {
+      "name": "frontend_and_upstream_keepalive",
+      "status": "PASS",
+      "detail": {
+        "frontend_client_ports": [
+          34138
+        ],
+        "upstream_connection_ids": {
+          "backend1": [
+            "0dfde299c17bc2ef"
+          ],
+          "backend2": [
+            "290b3c8e74363d22"
+          ]
+        }
+      }
+    },
+    {
+      "name": "single_backend_failover",
+      "status": "PASS",
+      "detail": {
+        "requests": 25,
+        "errors": 0,
+        "distribution": {
+          "backend2": 25
+        }
+      }
+    },
+    {
+      "name": "restarted_backend_recovery",
+      "status": "PASS",
+      "detail": {
+        "distribution": {
+          "backend2": 5,
+          "backend1": 5
+        },
+        "nginx_not_restarted": true
+      }
+    },
+    {
+      "name": "host_network_boundary",
+      "status": "PASS",
+      "detail": [
+        {
+          "address": "127.0.0.1",
+          "port": 3000,
+          "connect_error": 111
+        },
+        {
+          "address": "127.0.0.1",
+          "port": 3001,
+          "connect_error": 111
+        },
+        {
+          "address": "127.0.0.1",
+          "port": 3002,
+          "connect_error": 111
+        },
+        {
+          "address": "172.30.20.2",
+          "port": 3000,
+          "connect_error": 11
+        },
+        {
+          "address": "172.30.20.1",
+          "port": 3000,
+          "connect_error": 11
+        }
+      ]
+    },
+    {
+      "name": "public_private_peer_boundaries",
+      "status": "PASS",
+      "detail": {
+        "peer_to_gateway": "HTTP200",
+        "gateway_to_peer": "HTTP200",
+        "boundaries": [
+          {
+            "backend": "backend1",
+            "public_to_private_error": 11,
+            "private_to_public_error": 101
+          },
+          {
+            "backend": "backend2",
+            "public_to_private_error": 11,
+            "private_to_public_error": 101
+          }
+        ]
+      }
+    },
+    {
+      "name": "changed_ip_dns_recovery",
+      "status": "PASS",
+      "detail": {
+        "old_ip": "172.30.20.2",
+        "new_ip": "172.30.20.4",
+        "old_id": "eb0ad27c89836e94d80221f4db9b78e836c1bdb701bcc31a36907d9f1d07f13e",
+        "new_id": "7d1f37116ae44f6a72fe3b668081315df67d8641fee8fe783fb54a47ea6bbcce",
+        "distribution": {
+          "backend2": 5,
+          "backend1": 5
+        },
+        "nginx_not_restarted": true
+      }
+    }
+  ],
+  "request_batches": {
+    "round_robin": [
+      {
+        "path": "/",
+        "client_port": 34138,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend1",
+        "backend_connection": "0dfde299c17bc2ef",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend1",
+          "hostname": "eb0ad27c8983",
+          "path": "/"
+        },
+        "elapsed_ms": 1.36
+      },
+      {
+        "path": "/",
+        "client_port": 34138,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 41.27
+      },
+      {
+        "path": "/",
+        "client_port": 34138,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend1",
+        "backend_connection": "0dfde299c17bc2ef",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend1",
+          "hostname": "eb0ad27c8983",
+          "path": "/"
+        },
+        "elapsed_ms": 0.83
+      },
+      {
+        "path": "/",
+        "client_port": 34138,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 41.18
+      },
+      {
+        "path": "/",
+        "client_port": 34138,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend1",
+        "backend_connection": "0dfde299c17bc2ef",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend1",
+          "hostname": "eb0ad27c8983",
+          "path": "/"
+        },
+        "elapsed_ms": 0.83
+      },
+      {
+        "path": "/",
+        "client_port": 34138,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 41.12
+      },
+      {
+        "path": "/",
+        "client_port": 34138,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend1",
+        "backend_connection": "0dfde299c17bc2ef",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend1",
+          "hostname": "eb0ad27c8983",
+          "path": "/"
+        },
+        "elapsed_ms": 0.88
+      },
+      {
+        "path": "/",
+        "client_port": 34138,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 40.98
+      },
+      {
+        "path": "/",
+        "client_port": 34138,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend1",
+        "backend_connection": "0dfde299c17bc2ef",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend1",
+          "hostname": "eb0ad27c8983",
+          "path": "/"
+        },
+        "elapsed_ms": 0.76
+      },
+      {
+        "path": "/",
+        "client_port": 34138,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 41.28
+      }
+    ],
+    "backend1_stopped": [
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 1002.71
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 42.52
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 41.04
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 40.99
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 40.92
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 41.03
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 41.01
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 40.92
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 41.01
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 40.92
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 41.02
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 41.04
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 41.81
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 41.05
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 40.96
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 41.08
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 41.8
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 40.97
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 41.1
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 40.91
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 40.98
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 41.0
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 41.08
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 41.83
+      },
+      {
+        "path": "/",
+        "client_port": 43110,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 40.98
+      }
+    ],
+    "restart_recovered": [
+      {
+        "path": "/",
+        "client_port": 43182,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 0.95
+      },
+      {
+        "path": "/",
+        "client_port": 43182,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend1",
+        "backend_connection": "142e2b07732e9573",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend1",
+          "hostname": "eb0ad27c8983",
+          "path": "/"
+        },
+        "elapsed_ms": 41.07
+      },
+      {
+        "path": "/",
+        "client_port": 43182,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 0.7
+      },
+      {
+        "path": "/",
+        "client_port": 43182,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend1",
+        "backend_connection": "142e2b07732e9573",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend1",
+          "hostname": "eb0ad27c8983",
+          "path": "/"
+        },
+        "elapsed_ms": 41.27
+      },
+      {
+        "path": "/",
+        "client_port": 43182,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 0.7
+      },
+      {
+        "path": "/",
+        "client_port": 43182,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend1",
+        "backend_connection": "142e2b07732e9573",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend1",
+          "hostname": "eb0ad27c8983",
+          "path": "/"
+        },
+        "elapsed_ms": 41.23
+      },
+      {
+        "path": "/",
+        "client_port": 43182,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 0.7
+      },
+      {
+        "path": "/",
+        "client_port": 43182,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend1",
+        "backend_connection": "142e2b07732e9573",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend1",
+          "hostname": "eb0ad27c8983",
+          "path": "/"
+        },
+        "elapsed_ms": 41.33
+      },
+      {
+        "path": "/",
+        "client_port": 43182,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "290b3c8e74363d22",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 0.71
+      },
+      {
+        "path": "/",
+        "client_port": 43182,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend1",
+        "backend_connection": "142e2b07732e9573",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend1",
+          "hostname": "eb0ad27c8983",
+          "path": "/"
+        },
+        "elapsed_ms": 41.23
+      }
+    ],
+    "changed_ip_recovered": [
+      {
+        "path": "/",
+        "client_port": 46482,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "dc7b1897a1fc7c9c",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 1.19
+      },
+      {
+        "path": "/",
+        "client_port": 46482,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend1",
+        "backend_connection": "ae548104a4a01431",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend1",
+          "hostname": "7d1f37116ae4",
+          "path": "/"
+        },
+        "elapsed_ms": 41.69
+      },
+      {
+        "path": "/",
+        "client_port": 46482,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "dc7b1897a1fc7c9c",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 0.86
+      },
+      {
+        "path": "/",
+        "client_port": 46482,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend1",
+        "backend_connection": "ae548104a4a01431",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend1",
+          "hostname": "7d1f37116ae4",
+          "path": "/"
+        },
+        "elapsed_ms": 41.0
+      },
+      {
+        "path": "/",
+        "client_port": 46482,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "dc7b1897a1fc7c9c",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 0.76
+      },
+      {
+        "path": "/",
+        "client_port": 46482,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend1",
+        "backend_connection": "ae548104a4a01431",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend1",
+          "hostname": "7d1f37116ae4",
+          "path": "/"
+        },
+        "elapsed_ms": 41.33
+      },
+      {
+        "path": "/",
+        "client_port": 46482,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "dc7b1897a1fc7c9c",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 0.89
+      },
+      {
+        "path": "/",
+        "client_port": 46482,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend1",
+        "backend_connection": "ae548104a4a01431",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend1",
+          "hostname": "7d1f37116ae4",
+          "path": "/"
+        },
+        "elapsed_ms": 40.97
+      },
+      {
+        "path": "/",
+        "client_port": 46482,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend2",
+        "backend_connection": "dc7b1897a1fc7c9c",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend2",
+          "hostname": "b551eb5534b0",
+          "path": "/"
+        },
+        "elapsed_ms": 0.91
+      },
+      {
+        "path": "/",
+        "client_port": 46482,
+        "status": 200,
+        "http_version": 11,
+        "server": "backend1",
+        "backend_connection": "ae548104a4a01431",
+        "load_balancer": "nginx",
+        "body": {
+          "status": "ok",
+          "server": "backend1",
+          "hostname": "7d1f37116ae4",
+          "path": "/"
+        },
+        "elapsed_ms": 40.88
+      }
+    ]
+  },
+  "probes": [
+    {
+      "phase": "gateway_liveness",
+      "path": "/healthz",
+      "client_port": 34108,
+      "status": 200,
+      "http_version": 11,
+      "server": null,
+      "backend_connection": null,
+      "load_balancer": "nginx",
+      "body": {
+        "status": "ok",
+        "component": "nginx"
+      },
+      "elapsed_ms": 2.73
+    },
+    {
+      "phase": "backend_readiness",
+      "path": "/readyz",
+      "client_port": 34124,
+      "status": 200,
+      "http_version": 11,
+      "server": "backend2",
+      "backend_connection": "290b3c8e74363d22",
+      "load_balancer": "nginx",
+      "body": {
+        "status": "ok",
+        "server": "backend2",
+        "hostname": "b551eb5534b0",
+        "path": "/healthz"
+      },
+      "elapsed_ms": 1.57
+    },
+    {
+      "phase": "restart_recovery",
+      "path": "/",
+      "client_port": 43112,
+      "status": 200,
+      "http_version": 11,
+      "server": "backend2",
+      "backend_connection": "290b3c8e74363d22",
+      "load_balancer": "nginx",
+      "body": {
+        "status": "ok",
+        "server": "backend2",
+        "hostname": "b551eb5534b0",
+        "path": "/"
+      },
+      "elapsed_ms": 1.26
+    },
+    {
+      "phase": "restart_recovery",
+      "path": "/",
+      "client_port": 43118,
+      "status": 200,
+      "http_version": 11,
+      "server": "backend2",
+      "backend_connection": "290b3c8e74363d22",
+      "load_balancer": "nginx",
+      "body": {
+        "status": "ok",
+        "server": "backend2",
+        "hostname": "b551eb5534b0",
+        "path": "/"
+      },
+      "elapsed_ms": 1.4
+    },
+    {
+      "phase": "restart_recovery",
+      "path": "/",
+      "client_port": 43124,
+      "status": 200,
+      "http_version": 11,
+      "server": "backend1",
+      "backend_connection": "142e2b07732e9573",
+      "load_balancer": "nginx",
+      "body": {
+        "status": "ok",
+        "server": "backend1",
+        "hostname": "eb0ad27c8983",
+        "path": "/"
+      },
+      "elapsed_ms": 1.96
+    },
+    {
+      "phase": "restart_recovery_warmup",
+      "path": "/",
+      "client_port": 43134,
+      "status": 200,
+      "http_version": 11,
+      "server": "backend2",
+      "backend_connection": "290b3c8e74363d22",
+      "load_balancer": "nginx",
+      "body": {
+        "status": "ok",
+        "server": "backend2",
+        "hostname": "b551eb5534b0",
+        "path": "/"
+      },
+      "elapsed_ms": 0.97
+    },
+    {
+      "phase": "restart_recovery_warmup",
+      "path": "/",
+      "client_port": 43148,
+      "status": 200,
+      "http_version": 11,
+      "server": "backend1",
+      "backend_connection": "142e2b07732e9573",
+      "load_balancer": "nginx",
+      "body": {
+        "status": "ok",
+        "server": "backend1",
+        "hostname": "eb0ad27c8983",
+        "path": "/"
+      },
+      "elapsed_ms": 41.07
+    },
+    {
+      "phase": "restart_recovery_warmup",
+      "path": "/",
+      "client_port": 43162,
+      "status": 200,
+      "http_version": 11,
+      "server": "backend2",
+      "backend_connection": "290b3c8e74363d22",
+      "load_balancer": "nginx",
+      "body": {
+        "status": "ok",
+        "server": "backend2",
+        "hostname": "b551eb5534b0",
+        "path": "/"
+      },
+      "elapsed_ms": 1.0
+    },
+    {
+      "phase": "restart_recovery_warmup",
+      "path": "/",
+      "client_port": 43168,
+      "status": 200,
+      "http_version": 11,
+      "server": "backend1",
+      "backend_connection": "142e2b07732e9573",
+      "load_balancer": "nginx",
+      "body": {
+        "status": "ok",
+        "server": "backend1",
+        "hostname": "eb0ad27c8983",
+        "path": "/"
+      },
+      "elapsed_ms": 41.72
+    },
+    {
+      "phase": "changed_ip_recovery",
+      "path": "/",
+      "client_port": 46414,
+      "status": 200,
+      "http_version": 11,
+      "server": "backend2",
+      "backend_connection": "dc7b1897a1fc7c9c",
+      "load_balancer": "nginx",
+      "body": {
+        "status": "ok",
+        "server": "backend2",
+        "hostname": "b551eb5534b0",
+        "path": "/"
+      },
+      "elapsed_ms": 1.5
+    },
+    {
+      "phase": "changed_ip_recovery",
+      "path": "/",
+      "client_port": 46422,
+      "status": 200,
+      "http_version": 11,
+      "server": "backend1",
+      "backend_connection": "ae548104a4a01431",
+      "load_balancer": "nginx",
+      "body": {
+        "status": "ok",
+        "server": "backend1",
+        "hostname": "7d1f37116ae4",
+        "path": "/"
+      },
+      "elapsed_ms": 1.95
+    },
+    {
+      "phase": "changed_ip_recovery_warmup",
+      "path": "/",
+      "client_port": 46438,
+      "status": 200,
+      "http_version": 11,
+      "server": "backend2",
+      "backend_connection": "dc7b1897a1fc7c9c",
+      "load_balancer": "nginx",
+      "body": {
+        "status": "ok",
+        "server": "backend2",
+        "hostname": "b551eb5534b0",
+        "path": "/"
+      },
+      "elapsed_ms": 0.99
+    },
+    {
+      "phase": "changed_ip_recovery_warmup",
+      "path": "/",
+      "client_port": 46450,
+      "status": 200,
+      "http_version": 11,
+      "server": "backend1",
+      "backend_connection": "ae548104a4a01431",
+      "load_balancer": "nginx",
+      "body": {
+        "status": "ok",
+        "server": "backend1",
+        "hostname": "7d1f37116ae4",
+        "path": "/"
+      },
+      "elapsed_ms": 41.34
+    },
+    {
+      "phase": "changed_ip_recovery_warmup",
+      "path": "/",
+      "client_port": 46458,
+      "status": 200,
+      "http_version": 11,
+      "server": "backend2",
+      "backend_connection": "dc7b1897a1fc7c9c",
+      "load_balancer": "nginx",
+      "body": {
+        "status": "ok",
+        "server": "backend2",
+        "hostname": "b551eb5534b0",
+        "path": "/"
+      },
+      "elapsed_ms": 0.92
+    },
+    {
+      "phase": "changed_ip_recovery_warmup",
+      "path": "/",
+      "client_port": 46474,
+      "status": 200,
+      "http_version": 11,
+      "server": "backend1",
+      "backend_connection": "ae548104a4a01431",
+      "load_balancer": "nginx",
+      "body": {
+        "status": "ok",
+        "server": "backend1",
+        "hostname": "7d1f37116ae4",
+        "path": "/"
+      },
+      "elapsed_ms": 41.1
+    }
+  ],
+  "cleanup_errors": [],
+  "notes": [
+    "Measured requests have no client-side retry.",
+    "Zero errors in this bounded GET test is not a universal uptime guarantee."
+  ],
+  "environment": {
+    "docker_engine": "29.4.2",
+    "compose": "5.1.3",
+    "host_port": 8080,
+    "project": "week03lab"
+  },
+  "overall": "PASS",
+  "finished_at_utc": "2026-12-10T04:48:56.324342+00:00"
+}

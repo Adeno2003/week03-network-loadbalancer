@@ -1,8 +1,22 @@
-# Week 7 Development Update
+# Week 7 – Backend network isolation
 
 **Project** — Docker Network Load Balancer  
 **Focus** — Backend network isolation  
 **Total hours** — [Enter actual total. Course target is about 3 hours.]
+
+## Goal
+
+Verify that clients enter through Nginx and that neither Python backend publishes a host port.
+
+## Test procedure
+
+Compare `docker compose ps` and the effective Compose configuration. Check the published ports for Nginx, Backend 1, and Backend 2.
+
+**Expected result** — Nginx publishes port 8080. Neither backend has a host port mapping.
+
+**Recorded result** — CI passed the backend host-port isolation check. The Week 7 runbook explains how to verify the internal network configuration.
+
+**Testing evidence** — [Week 7 runbook](https://github.com/Adeno2003/week03-network-loadbalancer/pull/10/files) · [CI isolation check](https://github.com/Adeno2003/week03-network-loadbalancer/actions/runs/47058329720/job/144087247484)
 
 ## Task breakdown
 

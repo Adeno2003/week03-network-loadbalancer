@@ -1,8 +1,22 @@
-# Week 5 Development Update
+# Week 5 – Repeatable failover test
 
 **Project** — Docker Network Load Balancer  
 **Focus** — Repeatable failover test  
 **Total hours** — [Enter actual total. Course target is about 3 hours.]
+
+## Goal
+
+Make the outage test repeatable so another person can reproduce it.
+
+## Test procedure
+
+Save the first `/healthz` response, stop Backend 1, and make five requests through Nginx. Restore Backend 1 at the end of the test.
+
+**Expected result** — All five outage requests succeed and identify Backend 2.
+
+**Recorded result** — The integration job passed its five-request failover check. The weekly PR documents how to reproduce it.
+
+**Testing evidence** — [Week 5 runbook](https://github.com/Adeno2003/week03-network-loadbalancer/pull/7/files) · [Integration run](https://github.com/Adeno2003/week03-network-loadbalancer/actions/runs/47058329720/job/144087247484)
 
 ## Task breakdown
 
